@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Quiz Application</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Dynamic Quiz Application</h1>
+
+        <div class="setup-screen active">
+            <div class="form-group">
+                <label for="category">Select Category:</label>
+                <select id="category">
+                    <option value="general">General Knowledge</option>
+                    <option value="science">Science & Technology</option>
+                    <option value="history">History</option>
+                    <option value="geography">Geography</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="difficulty">Select Difficulty:</label>
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+            <button class="btn" id="startQuiz">Start Quiz</button>
+        </div>
+
+        <div class="quiz-screen">
+            <div class="timer" id="timer">Time: 30s</div>
+
+            <div class="question-header">
+                <div class="question-number" id="questionNumber">Question 1 of 10</div>
+            </div>
+
+            <div class="question-text" id="questionText"></div>
+
+            <div class="options" id="options"></div>
+
+            <div class="navigation">
+                <button class="nav-btn prev-btn" id="prevBtn">Previous</button>
+                <button class="nav-btn next-btn" id="nextBtn">Next</button>
+            </div>
+        </div>
+
+        <div class="result-screen">
+            <div class="result-summary">
+                <h2>Quiz Complete! 🎉</h2>
+                <div class="score" id="finalScore">0%</div>
+                <p>Your Performance Summary</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Correct Answers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="incorrectCount">0</div>
+                    <div class="stat-label">Incorrect Answers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgTime">0s</div>
+                    <div class="stat-label">Avg Time/Question</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="timeChart"></canvas>
+            </div>
+
+            <button class="btn restart-btn" id="restartBtn">Take Another Quiz</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
